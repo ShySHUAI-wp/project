@@ -1,0 +1,15 @@
+.record-container {
+  width: 100%;
+}
+
+.record-container .ant-card {
+  margin-bottom: 16px;
+}
+
+.record-container .ant-divider {
+  margin: 16px 0;
+}
+
+.record-container .ant-progress {
+  margin-bottom: 0;
+}

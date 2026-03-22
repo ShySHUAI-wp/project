@@ -1,0 +1,42 @@
+# 导航+抓取+放置 任务配置示例
+# 复制为 task_config.yaml 后按实际环境修改
+
+# ---------- 导航（wheelque_ws）----------
+# 建图完成后保存的地图（.yaml 路径，需与 .pgm 同目录）
+map_path: "/home/anno/learning/my_map1.yaml"
+
+# 抓取点与放置点（由「教导取放点」脚本生成，或手动填写 map 坐标系 x,y,yaw 弧度）
+pick_pose:
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+place_pose:
+  x: 1.0
+  y: 0.5
+  yaw: 0.0
+
+# wheelque_ws 工作空间路径（用于调用导航脚本）
+wheelque_ws_install: "/home/anno/learning/wheelque_ws/install"
+wheelque_ws_scripts: "/home/anno/learning/wheelque_ws/scripts"
+
+# ---------- 机械臂与抓取（lerobot）----------
+robot_type: "so100_follower"
+robot_port: "/dev/ttyACM0"
+robot_id: "my_awesome_follower_arm"
+
+# 相机配置（与 run_record_demo 一致，按本机摄像头修改）
+cameras: |
+  { front: {type: opencv, index_or_path: 2, width: 640, height: 480, fps: 30, fourcc: "MJPG"},
+    side: {type: opencv, index_or_path: 4, width: 640, height: 480, fps: 30, fourcc: "MJPG"}}
+
+# 抓取阶段：lerobot-record 带 policy，跑 1 个 episode
+grasp_policy_path: "outputs/train/act_so100_test1/checkpoints/last/pretrained_model"
+grasp_dataset_repo: "anno/eval_dj_test5"
+grasp_task: "Put lego brick into the transparent box"
+grasp_timeout_sec: 50
+
+# 放置阶段：可用同一 policy 或另一专门放置的 policy
+place_policy_path: "outputs/train/act_so100_test1/checkpoints/last/pretrained_model"
+place_dataset_repo: "anno/eval_dj_place"
+place_task: "Put lego brick into the transparent box"
+place_timeout_sec: 50
